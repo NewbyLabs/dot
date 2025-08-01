@@ -1,0 +1,8 @@
+SketchyBar = require("sketchybar")
+SketchyBar.begin_config()
+SketchyBar.hotload(true)
+require("bar")
+require("default")
+require("items")
+SketchyBar.end_config()
+SketchyBar.event_loop()

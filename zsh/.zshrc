@@ -24,15 +24,6 @@ fi
 export AUTOENV_ENABLE_LEAVE=true
 source /opt/homebrew/opt/autoenv/activate.sh
 
-# Added by LM Studio CLI (lms)
-export PATH="$PATH:/Users/brandon/.cache/lm-studio/bin"
-
-### MANAGED BY RANCHER DESKTOP START (DO NOT EDIT)
-export PATH="/Users/brandon/.rd/bin:$PATH"
-### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)
-
-## Add Neovim to PATH
-export PATH="/Users/brandon/neovim/bin:$PATH"
 alias n=nvim
 alias nv=nvim
 export EDITOR=nvim
@@ -44,15 +35,13 @@ alias ....="cd ../../.."
 alias .....="cd ../../../.."
 alias ......="cd ../../../../.."
 
-## Add postgres to path
-export PATH="/opt/homebrew/opt/postgresql@17/bin:$PATH"
-
-## Tmux Config Directory
-export XDG_CONFIG_HOME="$HOME/.config/"
-
 alias ls='echo "Dir Size|Perms|Link Count|Owner|Group|Size|Mod. Time|Name"; ls -AFhls --color'
 alias lg=lazygit
 
 export NVM_DIR="$HOME/.config//nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+source $HOME/.env.local
+
+eval "$(starship init zsh)"
